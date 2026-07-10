@@ -20,11 +20,21 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://carltonstreetworks.com"),
   title: "Carlton Street Works Ltd",
   description:
-    "A collection of independent businesses built for the long term.",
+    "A family-owned company building useful ventures for the long term.",
+  manifest: "/site.webmanifest",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
+  },
   openGraph: {
     title: "Carlton Street Works Ltd",
     description:
-      "A collection of independent businesses built for the long term.",
+      "A family-owned company building useful ventures for the long term.",
     url: "https://carltonstreetworks.com",
     siteName: "Carlton Street Works",
     locale: "en_GB",

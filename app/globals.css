@@ -1,14 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f7f3ec;
-  --stone: #d8c5a6;
-  --sand: #c9ad82;
-  --text: #1f1f1d;
-  --muted: #776f63;
-  --border: rgba(31, 31, 29, 0.16);
-  --cream: #fffaf1;
-  --shadow: rgba(55, 42, 28, 0.22);
+  --background: #f3eadc;
+  --stone: #c8a06f;
+  --sand: #b98545;
+  --text: #17201e;
+  --muted: #6c6255;
+  --border: rgba(23, 32, 30, 0.16);
+  --cream: #fff7ea;
+  --door: #0d1718;
+  --brass: #b98942;
+  --shadow: rgba(34, 24, 14, 0.24);
 }
 
 * {
@@ -45,144 +47,47 @@ a {
   border: 0;
 }
 
+.page-shell {
+  min-height: 100vh;
+}
+
+.site-container {
+  width: min(100% - 64px, 1180px);
+  margin: 0 auto;
+}
+
 .hero {
   position: relative;
-  min-height: 720px;
+  min-height: 760px;
   overflow: hidden;
   color: var(--cream);
   background:
-    linear-gradient(90deg, rgba(31, 31, 29, 0.64), rgba(31, 31, 29, 0.16) 55%, rgba(31, 31, 29, 0.38)),
-    var(--stone);
-}
-
-.ashlar,
-.ashlar::before,
-.ashlar::after {
-  position: absolute;
-  inset: 0;
-}
-
-.ashlar {
-  background:
-    linear-gradient(90deg, rgba(255, 255, 255, 0.12), transparent 18%, rgba(70, 47, 26, 0.12) 62%, rgba(255, 255, 255, 0.08)),
-    repeating-linear-gradient(0deg, transparent 0 112px, rgba(68, 47, 31, 0.22) 113px 115px),
-    repeating-linear-gradient(90deg, transparent 0 188px, rgba(68, 47, 31, 0.16) 189px 191px),
-    linear-gradient(135deg, #d9c5a6 0%, #c6a978 55%, #b69562 100%);
-}
-
-.ashlar::before {
-  content: "";
-  background:
-    radial-gradient(circle at 18% 28%, rgba(255, 255, 255, 0.16), transparent 16%),
-    radial-gradient(circle at 72% 24%, rgba(255, 255, 255, 0.12), transparent 18%),
-    radial-gradient(circle at 82% 72%, rgba(69, 47, 30, 0.18), transparent 22%);
-  mix-blend-mode: soft-light;
-}
-
-.ashlar::after {
-  content: "";
-  opacity: 0.26;
-  background-image:
-    linear-gradient(32deg, rgba(255, 255, 255, 0.12) 1px, transparent 1px),
-    linear-gradient(104deg, rgba(70, 47, 31, 0.12) 1px, transparent 1px);
-  background-size: 19px 17px, 23px 29px;
-}
-
-.block {
-  position: absolute;
-  border: 1px solid rgba(31, 31, 29, 0.14);
-  box-shadow: inset 18px 0 42px rgba(255, 255, 255, 0.09), inset -12px 0 34px rgba(31, 31, 29, 0.1);
-}
-
-.block-a {
-  left: 7%;
-  top: 16%;
-  width: 21%;
-  height: 31%;
-}
-
-.block-b {
-  left: 28%;
-  top: 0;
-  width: 19%;
-  height: 52%;
-}
-
-.block-c {
-  right: 9%;
-  top: 13%;
-  width: 20%;
-  height: 42%;
-}
-
-.block-d {
-  left: 12%;
-  bottom: 0;
-  width: 26%;
-  height: 34%;
-}
-
-.block-e {
-  right: 22%;
-  bottom: 9%;
-  width: 18%;
-  height: 30%;
-}
-
-.doorway {
-  position: absolute;
-  right: 19%;
-  bottom: 0;
-  width: min(31vw, 390px);
-  height: 76%;
-  border: 1px solid rgba(255, 250, 241, 0.18);
-  border-bottom: 0;
-  background:
-    linear-gradient(90deg, rgba(255, 255, 255, 0.18), transparent 18%, transparent 82%, rgba(31, 31, 29, 0.2)),
-    linear-gradient(180deg, rgba(250, 239, 220, 0.18), rgba(31, 31, 29, 0.16));
-  box-shadow: -28px 0 54px rgba(31, 31, 29, 0.22), inset 0 0 0 18px rgba(90, 64, 38, 0.09);
-}
-
-.fanlight {
-  position: absolute;
-  right: calc(19% + min(31vw, 390px) * 0.19);
-  top: 10%;
-  width: min(19vw, 240px);
-  aspect-ratio: 2 / 1;
-  border: 8px double rgba(255, 250, 241, 0.38);
-  border-bottom: 0;
-  border-radius: 999px 999px 0 0;
-  box-shadow: 0 12px 34px rgba(31, 31, 29, 0.26);
-}
-
-.pilaster {
-  position: absolute;
-  bottom: 0;
-  width: 54px;
-  height: 84%;
-  border-radius: 999px 999px 0 0;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0.22), rgba(144, 112, 74, 0.18), rgba(61, 42, 27, 0.22));
-  box-shadow: 12px 0 30px rgba(31, 31, 29, 0.2);
-}
-
-.pilaster-left {
-  right: calc(19% + min(31vw, 390px) + 26px);
-}
-
-.pilaster-right {
-  right: calc(19% - 80px);
+    linear-gradient(90deg, rgba(13, 23, 24, 0.76) 0%, rgba(13, 23, 24, 0.5) 34%, rgba(13, 23, 24, 0.08) 62%, rgba(13, 23, 24, 0.34) 100%),
+    linear-gradient(180deg, rgba(13, 23, 24, 0.22), rgba(13, 23, 24, 0.38)),
+    url("/images/carlton-street-works-hero.png");
+  background-position: center center;
+  background-size: cover;
 }
 
 .site-header {
   position: relative;
   z-index: 2;
+  padding: 40px 0;
+}
+
+.site-header-dark {
+  color: var(--cream);
+}
+
+.site-header-light {
+  color: var(--text);
+}
+
+.site-header-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  width: min(100% - 64px, 1180px);
-  margin: 0 auto;
-  padding: 40px 0;
 }
 
 .brand {
@@ -201,14 +106,12 @@ nav {
 
 nav a,
 .text-link,
-.company-card a,
 .footer a {
   transition: color 180ms ease, opacity 180ms ease, border-color 180ms ease;
 }
 
 nav a:hover,
 .text-link:hover,
-.company-card a:hover,
 .footer a:hover {
   color: var(--sand);
 }
@@ -216,8 +119,7 @@ nav a:hover,
 .hero-copy {
   position: relative;
   z-index: 2;
-  width: min(100% - 64px, 1180px);
-  margin: 112px auto 0;
+  margin-top: 86px;
 }
 
 .hero h1 {
@@ -235,7 +137,7 @@ nav a:hover,
 }
 
 .hero-copy p {
-  max-width: 470px;
+  max-width: 360px;
   margin: 36px 0 0;
   padding-left: 28px;
   border-left: 1px solid rgba(255, 250, 241, 0.72);
@@ -244,21 +146,21 @@ nav a:hover,
 }
 
 .section-pad {
-  padding: clamp(72px, 10vw, 128px) clamp(24px, 6vw, 64px);
+  padding: clamp(72px, 10vw, 128px) 0;
 }
 
 .about {
   background:
-    radial-gradient(circle at 14% 0%, rgba(201, 173, 130, 0.14), transparent 30%),
+    radial-gradient(circle at 14% 0%, rgba(185, 133, 69, 0.12), transparent 30%),
     var(--background);
 }
 
 .editorial {
-  width: min(100%, 620px);
   margin: 0 auto;
 }
 
 .editorial p {
+  max-width: 660px;
   margin: 0 0 34px;
   font-family: var(--font-serif), Georgia, serif;
   font-size: clamp(2rem, 4vw, 3rem);
@@ -267,7 +169,7 @@ nav a:hover,
 }
 
 .text-link,
-.company-card a {
+.company-status {
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -277,13 +179,11 @@ nav a:hover,
 }
 
 .companies {
-  width: min(100%, 1280px);
-  margin: 0 auto;
-  padding-top: 24px;
+  padding-top: 40px;
 }
 
 .section-heading {
-  margin-bottom: 30px;
+  margin-bottom: 36px;
 }
 
 .section-heading p {
@@ -296,61 +196,74 @@ nav a:hover,
 }
 
 .section-heading h2 {
-  max-width: 580px;
+  max-width: 620px;
   margin: 0;
   font-family: var(--font-serif), Georgia, serif;
-  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-size: clamp(2rem, 3.3vw, 3rem);
   font-weight: 400;
-  line-height: 1.05;
+  line-height: 1.08;
 }
 
 .company-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
 }
 
 .company-card {
-  min-height: 380px;
+  min-height: 260px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: clamp(28px, 4vw, 44px);
-  border: 1px solid var(--border);
-  background:
-    linear-gradient(135deg, rgba(255, 255, 255, 0.52), rgba(216, 197, 166, 0.14)),
-    rgba(255, 250, 241, 0.36);
-  box-shadow: 0 24px 80px rgba(61, 42, 27, 0.06);
-  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+  gap: 36px;
+  padding: 30px 28px;
+  border-right: 1px solid var(--border);
+  background: rgba(255, 247, 234, 0.24);
+  transition: background 180ms ease;
+}
+
+.company-card:last-child {
+  border-right: 0;
 }
 
 .company-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(31, 31, 29, 0.28);
-  box-shadow: 0 28px 88px rgba(61, 42, 27, 0.1);
+  background: rgba(255, 247, 234, 0.48);
 }
 
 .logo-frame {
   width: 100%;
-  min-height: 118px;
+  min-height: auto;
   display: flex;
   align-items: center;
   justify-content: flex-start;
 }
 
-.company-logo {
-  width: auto;
-  max-width: min(190px, 100%);
-  height: auto;
-  max-height: 92px;
-  object-fit: contain;
+.company-icon {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text);
+}
+
+.company-icon svg {
+  width: 34px;
+  height: 34px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
 }
 
 .company-card h3 {
-  margin: 0 0 14px;
+  margin: 0 0 12px;
   font-family: var(--font-serif), Georgia, serif;
-  font-size: clamp(2rem, 3vw, 2.8rem);
+  font-size: clamp(1.45rem, 2vw, 1.9rem);
   font-weight: 400;
+  line-height: 1.05;
 }
 
 .company-card p {
@@ -359,77 +272,28 @@ nav a:hover,
   line-height: 1.6;
 }
 
-.future-card {
-  position: relative;
-  overflow: hidden;
-}
-
-.door-illustration {
-  position: relative;
-  width: 150px;
-  height: 180px;
-  opacity: 0.3;
-}
-
-.arch {
-  position: absolute;
-  inset: 0 16px 42px;
-  border: 1px solid var(--muted);
-  border-bottom: 0;
-  border-radius: 999px 999px 0 0;
-}
-
-.arch::before {
-  content: "";
-  position: absolute;
-  inset: 18px;
-  border: 1px solid var(--muted);
-  border-bottom: 0;
-  border-radius: 999px 999px 0 0;
-}
-
-.door-panel {
-  position: absolute;
-  bottom: 22px;
-  width: 42px;
-  height: 82px;
-  border: 1px solid var(--muted);
-}
-
-.panel-left {
-  left: 31px;
-}
-
-.panel-right {
-  right: 31px;
-}
-
-.step {
-  position: absolute;
-  left: 18px;
-  right: 18px;
-  bottom: 0;
-  height: 18px;
-  border-top: 1px solid var(--muted);
-  border-bottom: 1px solid var(--muted);
+.company-status {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
 .philosophy-band {
-  padding: clamp(54px, 7vw, 84px) clamp(24px, 6vw, 64px);
+  padding: clamp(54px, 7vw, 84px) 0;
   border-top: 1px solid rgba(31, 31, 29, 0.08);
   border-bottom: 1px solid rgba(31, 31, 29, 0.08);
   background:
     radial-gradient(circle at 82% 24%, rgba(255, 255, 255, 0.54), transparent 20%),
-    linear-gradient(135deg, rgba(216, 197, 166, 0.54), rgba(247, 243, 236, 0.86)),
+    linear-gradient(135deg, rgba(200, 160, 111, 0.3), rgba(243, 234, 220, 0.9)),
     var(--background);
 }
 
 .philosophy-grid {
-  width: min(100%, 1180px);
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 28px;
-  margin: 0 auto;
 }
 
 .philosophy-grid p {
@@ -442,15 +306,9 @@ nav a:hover,
 }
 
 .footer {
-  padding: 40px clamp(24px, 6vw, 64px) 26px;
+  padding: 40px 0 26px;
   color: var(--muted);
   font-size: 0.92rem;
-}
-
-.footer-grid,
-.footer-bottom {
-  width: min(100%, 1180px);
-  margin: 0 auto;
 }
 
 .footer-grid {
@@ -469,7 +327,8 @@ nav a:hover,
 }
 
 .footer p,
-.footer a {
+.footer a,
+.footer span {
   display: block;
   margin: 0 0 12px;
 }
@@ -491,13 +350,84 @@ nav a:hover,
   margin: 0;
 }
 
+.legal-page {
+  padding: 0 0 80px;
+}
+
+.legal-content {
+  padding-top: clamp(72px, 10vw, 128px);
+}
+
+.legal-eyebrow,
+.legal-updated {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.legal-content h1 {
+  max-width: 680px;
+  margin: 0 0 18px;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  font-weight: 400;
+  line-height: 0.95;
+}
+
+.legal-content section {
+  max-width: 760px;
+  padding: 28px 0;
+  border-top: 1px solid var(--border);
+}
+
+.legal-content section:first-of-type {
+  margin-top: 42px;
+}
+
+.legal-content h2 {
+  margin: 0 0 14px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.legal-content p,
+.legal-content li {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.legal-content p {
+  margin: 0 0 14px;
+}
+
+.legal-content p:last-child {
+  margin-bottom: 0;
+}
+
+.legal-content ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.legal-content a {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 @media (max-width: 900px) {
   .hero {
     min-height: 680px;
+    background-position: 54% center;
   }
 
-  .site-header {
+  .site-container {
     width: min(100% - 40px, 1180px);
+  }
+
+  .site-header-inner {
     align-items: flex-start;
   }
 
@@ -507,29 +437,27 @@ nav a:hover,
   }
 
   .hero-copy {
-    width: min(100% - 40px, 1180px);
     margin-top: 86px;
   }
 
-  .doorway {
-    right: -8%;
-    width: 330px;
-    opacity: 0.8;
-  }
-
-  .pilaster-left,
-  .pilaster-right,
-  .fanlight {
-    opacity: 0.58;
-  }
-
-  .company-grid,
   .footer-grid {
     grid-template-columns: 1fr;
   }
 
+  .company-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .company-card {
-    min-height: 330px;
+    min-height: 230px;
+  }
+
+  .company-card:nth-child(2n) {
+    border-right: 0;
+  }
+
+  .company-card:nth-child(n + 3) {
+    border-top: 1px solid var(--border);
   }
 
   .philosophy-grid {
@@ -540,11 +468,15 @@ nav a:hover,
 @media (max-width: 620px) {
   .hero {
     min-height: 620px;
+    background-position: 58% center;
   }
 
   .site-header {
-    flex-direction: column;
     padding-top: 28px;
+  }
+
+  .site-header-inner {
+    flex-direction: column;
   }
 
   nav {
@@ -561,19 +493,22 @@ nav a:hover,
     padding-left: 18px;
   }
 
-  .block-a,
-  .block-d {
-    left: -12%;
-    width: 48%;
-  }
-
-  .doorway {
-    right: -32%;
-    width: 300px;
-  }
-
   .philosophy-grid {
     grid-template-columns: 1fr;
+  }
+
+  .company-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .company-card {
+    min-height: auto;
+    gap: 26px;
+    border-right: 0;
+  }
+
+  .company-card + .company-card {
+    border-top: 1px solid var(--border);
   }
 
   .footer-bottom {
