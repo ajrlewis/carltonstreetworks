@@ -13,7 +13,7 @@ export function SiteHeader({ variant = "light" }: SiteHeaderProps) {
         </a>
         <nav aria-label="Primary navigation">
           <a href="/#about">About</a>
-          <a href="/#ventures">Ventures</a>
+          <a href="/#focus">Focus</a>
           <a href="/#philosophy">Philosophy</a>
         </nav>
       </SiteContainer>

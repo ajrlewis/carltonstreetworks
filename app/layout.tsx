@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://carltonstreetworks.com"),
   title: "Carlton Street Works Ltd",
   description:
-    "A family-owned company building useful ventures for the long term.",
+    "An AI and software company building useful systems with elegant architecture.",
   manifest: "/site.webmanifest",
   icons: {
     icon: [
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Carlton Street Works Ltd",
     description:
-      "A family-owned company building useful ventures for the long term.",
+      "An AI and software company building useful systems with elegant architecture.",
     url: "https://carltonstreetworks.com",
     siteName: "Carlton Street Works",
     locale: "en_GB",

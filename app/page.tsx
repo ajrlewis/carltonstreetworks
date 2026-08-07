@@ -1,50 +1,50 @@
 import { PageShell, SiteContainer } from "./components/PageShell";
 import { SiteHeader } from "./components/SiteHeader";
 
-type VentureIconName = "ai" | "paw" | "capital" | "spark";
+type FocusIconName = "ai" | "architecture" | "systems" | "spark";
 
-type Venture = {
+type FocusArea = {
   name: string;
   description: string;
-  icon: VentureIconName;
+  icon: FocusIconName;
   status: string;
 };
 
-const ventures = [
+const focusAreas = [
   {
-    name: "AJR Lewis",
-    description: "AI architecture, advisory, and delivery.",
+    name: "AI software",
+    description: "Practical AI products, agents, and workflow automation.",
     icon: "ai",
-    status: "Trading line",
+    status: "Build focus",
   },
   {
-    name: "W4lkies",
-    description: "Dog walking and dependable local pet care.",
-    icon: "paw",
-    status: "Trading line",
+    name: "Elegant architecture",
+    description: "Clear system boundaries, durable foundations, and thoughtful technical direction.",
+    icon: "architecture",
+    status: "Design focus",
   },
   {
-    name: "CSW Capital",
-    description: "Long-term allocation of retained company profits.",
-    icon: "capital",
-    status: "In planning",
+    name: "Software delivery",
+    description: "Reliable web applications, integrations, and internal tools built with care.",
+    icon: "systems",
+    status: "Delivery focus",
   },
   {
-    name: "Future Ventures",
-    description: "New ideas developed patiently under CSW.",
+    name: "Product thinking",
+    description: "Focused discovery, fast iteration, and pragmatic choices that serve the work.",
     icon: "spark",
-    status: "In formation",
+    status: "Product focus",
   },
-] satisfies Venture[];
+] satisfies FocusArea[];
 
 const philosophy = [
-  "Build carefully for the long term.",
-  "Respect craftsmanship.",
-  "Own patiently.",
-  "Operate simply.",
+  "Build useful AI software.",
+  "Design elegant architecture.",
+  "Keep systems understandable.",
+  "Ship with care.",
 ];
 
-function VentureIcon({ name }: { name: VentureIconName }) {
+function FocusIcon({ name }: { name: FocusIconName }) {
   if (name === "ai") {
     return (
       <svg viewBox="0 0 64 64" aria-hidden="true">
@@ -55,25 +55,25 @@ function VentureIcon({ name }: { name: VentureIconName }) {
     );
   }
 
-  if (name === "paw") {
+  if (name === "architecture") {
     return (
       <svg viewBox="0 0 64 64" aria-hidden="true">
-        <path d="M21 27c-3 0-5-3-5-7s2-7 5-7 5 3 5 7-2 7-5 7Z" />
-        <path d="M43 27c-3 0-5-3-5-7s2-7 5-7 5 3 5 7-2 7-5 7Z" />
-        <path d="M32 25c-3 0-5-3-5-7s2-7 5-7 5 3 5 7-2 7-5 7Z" />
-        <path d="M22 44c0-7 5-13 10-13s10 6 10 13c0 5-4 8-10 8s-10-3-10-8Z" />
+        <path d="M14 52h36" />
+        <path d="M18 52V24l14-10 14 10v28" />
+        <path d="M26 52V36h12v16" />
+        <path d="M22 28h20" />
       </svg>
     );
   }
 
-  if (name === "capital") {
+  if (name === "systems") {
     return (
       <svg viewBox="0 0 64 64" aria-hidden="true">
-        <path d="M12 52h40" />
-        <path d="M18 44V28" />
-        <path d="M32 44V18" />
-        <path d="M46 44V10" />
-        <path d="M16 24l14-10 14 8" />
+        <path d="M16 18h16v16H16z" />
+        <path d="M36 30h12v12H36z" />
+        <path d="M20 46h18" />
+        <path d="M32 26h10v4" />
+        <path d="M26 34v12" />
       </svg>
     );
   }
@@ -98,7 +98,7 @@ export default function Home() {
             <span>Street</span>
             <span>Works</span>
           </h1>
-          <p>A family-owned company building useful ventures for the long term.</p>
+          <p>An AI and software company building useful systems with elegant architecture.</p>
         </SiteContainer>
       </section>
 
@@ -108,8 +108,8 @@ export default function Home() {
             About Carlton Street Works
           </h2>
           <p>
-            Inspired by Edinburgh&apos;s New Town, Carlton Street Works operates
-            practical trading lines and develops them with care.
+            Carlton Street Works designs and builds AI-focused software with
+            practical engineering, clear architecture, and careful delivery.
           </p>
           <a className="text-link" href="#philosophy">
             More about us <span aria-hidden="true">-&gt;</span>
@@ -118,28 +118,28 @@ export default function Home() {
       </section>
 
       <section
-        id="ventures"
+        id="focus"
         className="companies section-pad"
-        aria-labelledby="ventures-title"
+        aria-labelledby="focus-title"
       >
         <SiteContainer className="section-heading">
-          <p>Our ventures</p>
-          <h2 id="ventures-title">One company, several focused lines of work.</h2>
+          <p>Our focus</p>
+          <h2 id="focus-title">AI software shaped by careful product and system design.</h2>
         </SiteContainer>
 
         <SiteContainer className="company-grid">
-          {ventures.map((venture) => (
-            <article className="company-card" key={venture.name}>
+          {focusAreas.map((area) => (
+            <article className="company-card" key={area.name}>
               <div className="logo-frame">
                 <span className="company-icon">
-                  <VentureIcon name={venture.icon} />
+                  <FocusIcon name={area.icon} />
                 </span>
               </div>
               <div>
-                <h3>{venture.name}</h3>
-                <p>{venture.description}</p>
+                <h3>{area.name}</h3>
+                <p>{area.description}</p>
               </div>
-              <span className="company-status">{venture.status}</span>
+              <span className="company-status">{area.status}</span>
             </article>
           ))}
         </SiteContainer>
@@ -168,11 +168,11 @@ export default function Home() {
             <p>Company No. 15223125</p>
           </div>
           <div>
-            <h2>Ventures</h2>
-            <span>AJR Lewis</span>
-            <span>W4lkies</span>
-            <span>CSW Capital</span>
-            <span>Future Ventures</span>
+            <h2>Focus</h2>
+            <span>AI software</span>
+            <span>Elegant architecture</span>
+            <span>Software delivery</span>
+            <span>Product thinking</span>
           </div>
           <div>
             <h2>Contact</h2>
